@@ -1,0 +1,43 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.liftlog.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.liftlog.app'
+        minSdk 29
+        targetSdk 34
+        // Each CI build gets a higher number so a new APK installs over the old one.
+        versionCode Integer.parseInt(System.getenv('GITHUB_RUN_NUMBER') ?: '1')
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        release {
+            storeFile file('../liftlog.keystore')
+            storePassword 'liftlog123'
+            keyAlias 'liftlog'
+            keyPassword 'liftlog123'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.11.0'
+    implementation 'androidx.core:core:1.13.1'
+}
